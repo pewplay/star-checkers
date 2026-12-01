@@ -1,0 +1,56 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
+  "title": "Star Checkers",
+  "description": "Race your ten marbles across a wooden star with steps and long chains of jumps. Star Checkers against one or two computer players, free in your browser.",
+  "about": "Star Checkers, often called Chinese Checkers, is a racing game played with glass marbles on a six-pointed star of 121 holes. Each player starts with ten marbles packed into one point of the star, and the goal is to move all of them into the point directly opposite before anyone else.\n\nOn your turn you move one marble. It can step into any free neighbouring hole, or jump over a single adjacent marble, of any colour, into the free hole right behind it. Jumps can be chained: after landing you may keep jumping as long as there is a marble to hop over, and a good chain can carry a marble across half the board in one move. Marbles are never captured, so other players' marbles become bridges for everyone.\n\nPlay a head-to-head race against one computer player, or a three-way game with two opponents. Choose how sharp the computer is, from casual to a planner that sets up its own jump ladders.",
+  "howToPlay": "Tap one of your red marbles to see where it can go, then tap a highlighted hole. Step to a neighbouring hole or jump over marbles, chaining as many jumps as you like. Fill the opposite point of the star with all ten marbles to win.",
+  "controls": [
+    {
+      "input": "Tap / Click",
+      "action": "Select a marble, then its destination"
+    },
+    {
+      "input": "Esc / P",
+      "action": "Pause"
+    }
+  ],
+  "tips": [
+    "Build ladders: marbles one hole apart let others jump far ahead.",
+    "Do not leave a marble alone at the back; it will slow you down at the end.",
+    "Use opponents' marbles as stepping stones whenever you can.",
+    "Fill the far tip of the target corner first to avoid traffic jams."
+  ],
+  "faq": [
+    {
+      "question": "Is Star Checkers free to play?",
+      "answer": "Yes. Star Checkers is free and runs in your browser, with no download or account."
+    },
+    {
+      "question": "Can I jump over my own marbles?",
+      "answer": "Yes. You can jump over any marble, yours or an opponent's, as long as the hole behind it is free."
+    },
+    {
+      "question": "Are marbles ever captured?",
+      "answer": "No. Jumped marbles stay on the board. The game is a race to the opposite corner."
+    }
+  ],
+  "category": "Board",
+  "tags": [
+    "star checkers",
+    "chinese checkers",
+    "marbles",
+    "board game",
+    "strategy"
+  ],
+  "author": "PewPlay",
+  "playMode": "SinglePlayer",
+  "orientation": "any",
+  "cover": "cover.jpg",
+  "screenshots": [
+    "screenshots/1.jpg",
+    "screenshots/2.jpg",
+    "screenshots/3.jpg"
+  ],
+  "added": "2026-12-01",
+  "draft": false
+}

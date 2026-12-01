@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Star Checkers</title>
+  <link rel="stylesheet" href="style.css">
+  <style>:root { --bg: #1e2230; --accent: #ff8f3a; }</style>
+</head>
+<body>
+  <main id="game-container">
+    <canvas id="game" aria-label="Star Checkers game area"></canvas>
+
+    <div class="topbar">
+      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
+      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+    </div>
+
+    <!-- Menu / pausa / fine partita -->
+    <div id="overlay" class="overlay">
+      <div class="overlay-content">
+        <h1 id="overlay-title"></h1>
+        <p id="overlay-text"></p>
+        <div id="overlay-choices"></div>
+        <div id="overlay-buttons"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
+  <script>window.PP_INFO = {"howToPlay": "Tap one of your red marbles to see where it can go, then tap a highlighted hole. Step to a neighbouring hole or jump over marbles, chaining as many jumps as you like. Fill the opposite point of the star with all ten marbles to win.", "controls": [{"input": "Tap / Click", "action": "Select a marble, then its destination"}, {"input": "Esc / P", "action": "Pause"}], "tips": ["Build ladders: marbles one hole apart let others jump far ahead.", "Do not leave a marble alone at the back; it will slow you down at the end.", "Use opponents' marbles as stepping stones whenever you can.", "Fill the far tip of the target corner first to avoid traffic jams."]};</script>
+  <script src="kit.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
