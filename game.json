@@ -1,13 +1,25 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Star Checkers",
-  "description": "Race your ten marbles across a wooden star with steps and long chains of jumps. Star Checkers against one or two computer players, free in your browser.",
-  "about": "Star Checkers, often called Chinese Checkers, is a racing game played with glass marbles on a six-pointed star of 121 holes. Each player starts with ten marbles packed into one point of the star, and the goal is to move all of them into the point directly opposite before anyone else.\n\nOn your turn you move one marble. It can step into any free neighbouring hole, or jump over a single adjacent marble, of any colour, into the free hole right behind it. Jumps can be chained: after landing you may keep jumping as long as there is a marble to hop over, and a good chain can carry a marble across half the board in one move. Marbles are never captured, so other players' marbles become bridges for everyone.\n\nPlay a head-to-head race against one computer player, or a three-way game with two opponents. Choose how sharp the computer is, from casual to a planner that sets up its own jump ladders.",
-  "howToPlay": "Tap one of your red marbles to see where it can go, then tap a highlighted hole. Step to a neighbouring hole or jump over marbles, chaining as many jumps as you like. Fill the opposite point of the star with all ten marbles to win.",
+  "description": "Race your ten marbles across a wooden star with steps and long chains of jumps. Star Checkers vs the computer, a friend on one device, or online, free in your browser.",
+  "about": "Star Checkers, often called Chinese Checkers, is a racing game played with glass marbles on a six-pointed star of 121 holes. Each player starts with ten marbles packed into one point of the star, and the goal is to move all of them into the point directly opposite before anyone else.\n\nOn your turn you move one marble. It can step into any free neighbouring hole, or jump over a single adjacent marble, of any colour, into the free hole right behind it. Jumps can be chained: after landing you may keep jumping as long as there is a marble to hop over, and a good chain can carry a marble across half the board in one move. Glowing holes show every legal destination, with a badge counting the chained jumps. Marbles are never captured, so other players' marbles become bridges for everyone.\n\nRace one computer player head to head, or take on two rivals from their own corners, at Easy, Normal or Hard. You can also play a friend on the same device, or online with a code or a quick match — corners swap in a rematch.",
+  "howToPlay": "Tap one of your marbles to see where it can go, then tap a glowing hole. Step to a neighbouring hole or jump over marbles, chaining as many jumps as you like — the badge on a hole counts the jumps. Fill the opposite point of the star with all ten marbles to win. You can also undo, ask for a hint, or resign.",
   "controls": [
     {
       "input": "Tap / Click",
-      "action": "Select a marble, then its destination"
+      "action": "Select a marble, then its glowing destination"
+    },
+    {
+      "input": "Arrow keys + Enter",
+      "action": "Move the cursor and select"
+    },
+    {
+      "input": "Z",
+      "action": "Undo"
+    },
+    {
+      "input": "H",
+      "action": "Hint"
     },
     {
       "input": "Esc / P",
@@ -27,11 +39,23 @@
     },
     {
       "question": "Can I jump over my own marbles?",
-      "answer": "Yes. You can jump over any marble, yours or an opponent's, as long as the hole behind it is free."
+      "answer": "Yes. You can jump over any marble, yours or an opponent's, as long as the hole behind it is free. You can also chain several jumps in one move."
     },
     {
       "question": "Are marbles ever captured?",
       "answer": "No. Jumped marbles stay on the board. The game is a race to the opposite corner."
+    },
+    {
+      "question": "Can I play against two computer players?",
+      "answer": "Yes. Choose 2 rivals and three corners race at once: you are Red, against Blue and Green, at Easy, Normal or Hard."
+    },
+    {
+      "question": "Can I play Star Checkers online with a friend?",
+      "answer": "Yes. Choose Online, share the code with a friend or use quick match. The host is Red in the first game, and corners swap in a rematch."
+    },
+    {
+      "question": "Can two people play on the same device?",
+      "answer": "Yes. Choose 2 players and Red and Blue take turns racing to opposite corners on one device."
     }
   ],
   "category": "Board",
@@ -40,16 +64,18 @@
     "chinese checkers",
     "marbles",
     "board game",
-    "strategy"
+    "strategy",
+    "two player",
+    "multiplayer"
   ],
   "author": "PewPlay",
-  "playMode": "SinglePlayer",
+  "playMode": "Both",
   "orientation": "any",
-  "cover": "cover.jpg",
+  "cover": "cover.png",
   "screenshots": [
-    "screenshots/1.jpg",
-    "screenshots/2.jpg",
-    "screenshots/3.jpg"
+    "screenshots/1.png",
+    "screenshots/2.png",
+    "screenshots/3.png"
   ],
   "added": "2026-12-01",
   "draft": false
