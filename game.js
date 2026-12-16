@@ -1,5 +1,10 @@
 // ================================================================
 //  STAR CHECKERS — PewPlay
+//  Deep redesign: light-wood star on a round tray over a cream
+//  marble table, jewel marbles, zero-bar HUD (mode panel top-left,
+//  big turn/score scoreboard top-centre, red fullscreen + pause/
+//  sound top-right also in the menu, mini ping bottom-left online
+//  only). Marbles tapped directly; rules and online unchanged.
 //  Original PewPlay game, revised: six-pointed star of 121 holes,
 //  ten marbles each, steps and chained jumps over any marble,
 //  first to fill the opposite corner wins. The original computer
@@ -264,9 +269,10 @@
   /* ENGINE END */
 
   function $(id) { return document.getElementById(id); }
-  var startEl = $('start'), stageEl = $('stage'), hudEl = $('hud'), boardEl = $('board');
+  var startEl = $('start'), stageEl = $('stage'), boardEl = $('board');
   var resultEl = $('result'), recordEl = $('record'), overlayEl = $('overlay'), ghostEl = $('ghost');
-  var hudTurn = $('hud-turn'), hudScore = $('hud-score'), hudMode = $('hud-mode');
+  var hudTurn = $('hud-turn'), hudScore = $('hud-score');
+  var hudModeName = $('hud-mode-name'), hudModeSub = $('hud-mode-sub');
   var undoBtn = $('btn-undo'), hintBtn = $('btn-hint'), resignBtn = $('btn-resign');
   var continueBtn = $('btn-continue');
 
@@ -286,6 +292,7 @@
   var againMe = false, againPeer = false;
   var timers = [], counted = false, resignArmed = false;
   var lastPeerSeen = 0, lastPeerBeat = 0, beatTimer = 0, waitingShown = false, hiddenSince = 0;
+  var peerBeatT = 0, rttMs = null;
   var primaryFn = null, secondaryFn = null;
   var cells = [];
 
@@ -565,9 +572,14 @@
       : mine ? 'Your turn · ' + nameOf(v.turn)
       : mode === 'cpu' ? nameOf(v.turn) + ' is thinking…'
       : 'Rival · ' + nameOf(v.turn);
-    hudMode.textContent = mode === 'cpu'
-      ? LEVELS[level] + (v.players.length === 3 ? ' · 2 rivals' : '')
+    hudModeName.textContent = mode === 'cpu'
+      ? 'vs Computer · ' + LEVELS[level]
       : mode === 'duo' ? '2 players' : 'Online';
+    hudModeSub.textContent = mode === 'online'
+      ? 'You are ' + nameOf(myColor()) + ' · tap a marble'
+      : mode === 'cpu'
+        ? (v.players.length === 3 ? '2 rivals' : '1 rival') + ' · tap a marble'
+        : 'Tap a marble · chain the jumps';
     var canAct = playing && !v.over && mine && !localLock;
     undoBtn.disabled = !(playing && !v.over && mode !== 'online' && history.length &&
       (mode === 'duo' || (mode === 'cpu' && v.turn === 0 && !anim)));
@@ -689,6 +701,7 @@
   document.addEventListener('keydown', function (e) {
     if (!playing) return;
     if (e.code === 'Escape' || e.code === 'KeyP') {
+      if (e.code === 'Escape' && fsElement()) return; // Esc leaves fullscreen, no pause
       if (panelOpen) { if (mode !== 'online') hidePanel(); }
       else pauseGame();
       return;
@@ -744,6 +757,7 @@
     }).join('\n');
     var title;
     if (mode === 'duo') title = NAMES[v.winner] + ' wins';
+    else if (v.resigned >= 0 && v.resigned === myColor()) title = 'You resigned';
     else if (v.winner === myColor()) title = 'You win the race!';
     else title = mode === 'cpu' ? NAMES[v.winner] + ' got home first' : 'Rival wins';
     var text = (v.resigned >= 0 ? nameOf(v.resigned) + ' resigned.\n' : '') + home;
@@ -776,7 +790,9 @@
   function showStage() {
     startEl.classList.add('hidden');
     stageEl.classList.remove('hidden');
-    hudEl.classList.remove('hidden');
+    $('hud-mode').classList.remove('hidden');
+    $('scoreboard').classList.remove('hidden');
+    $('btn-pause').classList.remove('hidden');
     hidePanel();
   }
   function startLocal(m) {
@@ -813,7 +829,11 @@
     playing = false; paused = false; timers = []; anim = null;
     ghostEl.classList.add('hidden');
     hidePanel();
-    stageEl.classList.add('hidden'); hudEl.classList.add('hidden');
+    stageEl.classList.add('hidden');
+    $('hud-mode').classList.add('hidden');
+    $('scoreboard').classList.add('hidden');
+    $('btn-pause').classList.add('hidden');
+    syncPing();
     startEl.classList.remove('hidden');
     updateRecord(); updateContinue();
   }
@@ -861,6 +881,10 @@
       sMove(jumpsOf(snap.lastPath));
     }
     render();
+    if (snap.total === 0 && prevTotal > 0 && !snap.over) {
+      resultEl.textContent = 'New game — you are ' + nameOf(myColor()) +
+        (snap.turn === myColor() ? ' and play first.' : ', your rival opens.');
+    }
     if (snap.total > prevTotal && !snap.over) {
       var jumps = snap.lastPath && snap.lastPath.length > 1 ? jumpsOf(snap.lastPath) : 0;
       resultEl.textContent = 'Rival ' + (jumps > 0
@@ -906,6 +930,7 @@
     againMe = false; againPeer = false;
     stateSeq = 0; appliedSeq = 0; G = null; waitingShown = false;
     redSlot = 0; // host is Red in game one
+    peerBeatT = 0; rttMs = null; syncPing();
     lastPeerSeen = performance.now(); lastPeerBeat = 0; beatTimer = 0;
     showStage();
     if (r.isHost) {
@@ -930,11 +955,31 @@
       Object.keys(all || {}).forEach(function (uid) {
         if (uid !== r.uid && all[uid] && all[uid].t && all[uid].t !== lastPeerBeat) {
           lastPeerBeat = all[uid].t; lastPeerSeen = performance.now();
+          peerBeatT = all[uid].t;
+          if (all[uid].e) {
+            var ms = Date.now() - all[uid].e;
+            if (ms > 0 && ms < 10000) { rttMs = rttMs === null ? ms : rttMs * 0.7 + ms * 0.3; syncPing(); }
+          }
+          /* echo each keepalive beat straight back, marked as an
+             echo so it is not echoed again: the ping readout then
+             measures the real round trip, not the 2s interval */
+          if (room && !all[uid].echo) {
+            try { room.setMine({ t: Date.now(), e: peerBeatT, echo: 1 }); } catch (e) {}
+          }
         }
       });
     });
     r.on('player-left', function () { leftAlone('Your rival left the game.'); });
     r.on('closed', function (ev) { if (ev && ev.reason !== 'left') leftAlone('The game was closed.'); });
+  }
+  function syncPing() {
+    var el = $('ping');
+    var show = mode === 'online' && playing && rttMs !== null;
+    el.classList.toggle('hidden', !show);
+    if (show) {
+      $('ping-ms').textContent = Math.round(rttMs) + ' ms';
+      el.className = rttMs <= 100 ? '' : rttMs <= 200 ? 'warn' : 'bad';
+    }
   }
   function leftAlone(text) {
     if (!playing || mode !== 'online') return;
@@ -983,6 +1028,33 @@
     if (!muted) sClick();
   });
   syncSegs(); syncSound(); updateRecord(); updateContinue();
+
+  /* fullscreen: red button inside the game, also in the menu.
+     Safari iPhone has no element fullscreen: button hidden.
+     If the request is refused (iframe) it hides itself. */
+  var btnFs = $('btn-fullscreen');
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('click', function (e) {
+    e.currentTarget.blur(); sClick();
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+    } catch (err) { btnFs.classList.add('hidden'); }
+  });
 
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {

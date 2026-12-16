@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Star Checkers",
-  "description": "Race your ten marbles across a wooden star with steps and long chains of jumps. Star Checkers vs the computer, a friend, or online, free in your browser.",
-  "about": "Star Checkers, often called Chinese Checkers, is a racing game played with glass marbles on a six-pointed star of 121 holes. Each player starts with ten marbles packed into one point of the star, and the goal is to move all of them into the point directly opposite before anyone else.\n\nOn your turn you move one marble. It can step into any free neighbouring hole, or jump over a single adjacent marble, of any colour, into the free hole right behind it. Jumps can be chained: after landing you may keep jumping as long as there is a marble to hop over, and a good chain can carry a marble across half the board in one move. Glowing holes show every legal destination, with a badge counting the chained jumps. Marbles are never captured, so other players' marbles become bridges for everyone.\n\nRace one computer player head to head, or take on two rivals from their own corners, at Easy, Normal or Hard. You can also play a friend on the same device, or online with a code or a quick match — corners swap in a rematch.",
-  "howToPlay": "Tap one of your marbles to see where it can go, then tap a glowing hole. Step to a neighbouring hole or jump over marbles, chaining as many jumps as you like — the badge on a hole counts the jumps. Fill the opposite point of the star with all ten marbles to win. You can also undo, ask for a hint, or resign.",
+  "description": "Race your ten jewel marbles across a light-wood star on a marble table, with steps and long chains of jumps. Vs the computer, a friend, or online, free in your browser.",
+  "about": "Star Checkers, often called Chinese Checkers, is a racing game played with glass marbles on a six-pointed star of 121 holes, here a light-wood board on a round tray over a cream marble table. Each player starts with ten jewel marbles packed into one point of the star, and the goal is to move all of them into the point directly opposite before anyone else. The big scoreboard at the top shows whose turn it is and how many marbles each racer has home out of ten.\n\nOn your turn you move one marble. It can step into any free neighbouring hole, or jump over a single adjacent marble, of any colour, into the free hole right behind it. Jumps can be chained: after landing you may keep jumping as long as there is a marble to hop over, and a good chain can carry a marble across half the board in one move. Glowing holes show every legal destination, with a badge counting the chained jumps. Marbles are never captured, so other players' marbles become bridges for everyone.\n\nRace one computer player head to head, or take on two rivals from their own corners, at Easy, Normal or Hard. You can also play a friend on the same device, or online with a code or a quick match — corners swap in a rematch, and a small ping readout sits bottom-left while you play online.",
+  "howToPlay": "Tap one of your marbles to see where it can go, then tap a glowing hole. Step to a neighbouring hole or jump over marbles, chaining as many jumps as you like — the badge on a hole counts the jumps. Fill the opposite point of the star with all ten marbles to win; the scoreboard at the top tracks the race. You can also undo, ask for a hint, or resign. The red button top-right is fullscreen.",
   "controls": [
     {
       "input": "Tap / Click",
@@ -24,6 +24,10 @@
     {
       "input": "Esc / P",
       "action": "Pause"
+    },
+    {
+      "input": "Red button top-right",
+      "action": "Fullscreen"
     }
   ],
   "tips": [
@@ -51,7 +55,7 @@
     },
     {
       "question": "Can I play Star Checkers online with a friend?",
-      "answer": "Yes. Choose Online, share the code with a friend or use quick match. The host is Red in the first game, and corners swap in a rematch."
+      "answer": "Yes. Choose Online, share the code with a friend or use quick match. The host is Red in the first game, corners swap in a rematch, and a small ping readout sits bottom-left during the game."
     },
     {
       "question": "Can two people play on the same device?",

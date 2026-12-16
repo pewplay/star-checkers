@@ -3,19 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1e2230">
+  <meta name="theme-color" content="#f3e7d3">
   <title>Star Checkers</title>
   <script src="ui/pewplay-theme.js"></script>
   <link rel="stylesheet" href="ui/pewplay-ui.css">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="ui/pewplay-estetica.css">
 </head>
 <body>
   <!-- Original PewPlay mark: wooden six-pointed star with glass marbles, drawn as SVG. -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <symbol id="i-star" viewBox="0 0 100 100">
-        <polygon points="50,3 63,27 91,27 70,45 78,73 50,57 22,73 30,45 9,27 37,27" fill="#d4a56b" stroke="#8a5a28" stroke-width="2.5" stroke-linejoin="round" transform="rotate(0 50 50)"/>
+        <polygon points="50,3 63,27 91,27 70,45 78,73 50,57 22,73 30,45 9,27 37,27" fill="#e3b978" stroke="#8a5a28" stroke-width="2.5" stroke-linejoin="round" transform="rotate(0 50 50)"/>
         <circle cx="50" cy="14" r="6.5" fill="#2f7fe0"/><circle cx="48" cy="12" r="2" fill="#bcd9ff"/>
         <circle cx="50" cy="86" r="6.5" fill="#e8463c"/><circle cx="48" cy="84" r="2" fill="#ffc4bd"/>
         <circle cx="18" cy="50" r="5.5" fill="#2fb35a"/><circle cx="82" cy="50" r="5.5" fill="#e8463c"/>
@@ -27,21 +26,28 @@
   </svg>
 
   <main id="app">
-    <div id="hud" class="hidden" aria-live="polite">
-      <span id="hud-turn" class="chip turn"></span>
-      <span id="hud-score" class="chip"></span>
-      <span id="hud-mode" class="chip"></span>
+    <div id="hud-mode" class="hidden">
+      <div class="mode-name" id="hud-mode-name">vs Computer</div>
+      <div class="mode-sub" id="hud-mode-sub">Tap a marble · chain the jumps</div>
     </div>
 
+    <div id="scoreboard" class="hidden" aria-live="polite">
+      <span class="sb-rule">FIRST TO FILL THE OPPOSITE CORNER · 10/10</span>
+      <span id="hud-turn"></span>
+      <span id="hud-score"></span>
+      <span id="result"></span>
+    </div>
+
+    <div id="ping" class="hidden"><span class="dot">●</span> <span id="ping-ms">– ms</span></div>
+
     <section id="stage" class="hidden" aria-label="Star Checkers board">
-      <p id="result" aria-live="polite"></p>
       <div id="board-wrap">
         <svg id="star-bg" viewBox="0 0 233.8 266" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <pattern id="wood" width="233.8" height="11" patternUnits="userSpaceOnUse">
-              <rect width="233.8" height="11" fill="#d4a56b"/>
-              <path d="M0 3 Q 58 1 117 3 T 233.8 3" fill="none" stroke="rgba(150,100,52,.35)" stroke-width="1.1"/>
-              <path d="M0 8 Q 58 10 117 8 T 233.8 8" fill="none" stroke="rgba(238,200,145,.4)" stroke-width="1"/>
+              <rect width="233.8" height="11" fill="#e3b978"/>
+              <path d="M0 3 Q 58 1 117 3 T 233.8 3" fill="none" stroke="rgba(150,100,52,.4)" stroke-width="1.1"/>
+              <path d="M0 8 Q 58 10 117 8 T 233.8 8" fill="none" stroke="rgba(255,232,190,.55)" stroke-width="1"/>
             </pattern>
           </defs>
           <polygon id="star-poly" points="" />
@@ -55,10 +61,14 @@
         <button id="btn-hint" class="pp-btn small" type="button">Hint</button>
         <button id="btn-resign" class="pp-btn small danger" type="button">Resign</button>
       </div>
+      <p id="hint-line">Tap one of your marbles, then a glowing hole. The badge counts chained jumps.</p>
     </section>
 
     <div class="topbar">
-      <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+      <button id="btn-fullscreen" class="pp-iconbtn" type="button" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btn-pause" class="pp-iconbtn hidden" type="button" aria-label="Pause">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
       </button>
       <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
@@ -72,7 +82,7 @@
           <svg class="pp-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-star"/></svg>
           <div>
             <h1 id="start-title" class="pp-start-title">Star Checkers</h1>
-            <p class="pp-start-lead">Race your ten marbles across the wooden star into the opposite corner. Step to a free hole, or jump over marbles and chain the jumps.</p>
+            <p class="pp-start-lead">Race your ten jewel marbles across the light-wood star into the opposite corner. Step to a free hole, or jump over marbles and chain the jumps. The red button top-right is fullscreen.</p>
           </div>
         </header>
         <div id="continue-row">
@@ -80,7 +90,7 @@
         </div>
         <div class="pp-modes">
           <article class="pp-mode">
-            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#2b2f42"/><polygon points="80,6 92,30 118,30 98,47 106,74 80,59 54,74 62,47 42,30 68,30" fill="#d4a56b" stroke="#8a5a28" stroke-width="2" stroke-linejoin="round"/><circle cx="80" cy="16" r="6" fill="#2f7fe0"/><circle cx="80" cy="72" r="6" fill="#e8463c"/><circle cx="80" cy="45" r="3.4" fill="#5a3a1a"/><rect x="8" y="8" width="34" height="16" rx="8" fill="#1e2230"/><text x="25" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">CPU</text></svg>
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#f3e7d3"/><polygon points="80,6 92,30 118,30 98,47 106,74 80,59 54,74 62,47 42,30 68,30" fill="#e3b978" stroke="#8a5a28" stroke-width="2" stroke-linejoin="round"/><circle cx="80" cy="16" r="6" fill="#2f7fe0"/><circle cx="80" cy="72" r="6" fill="#e8463c"/><circle cx="80" cy="45" r="3.4" fill="#5a3a1a"/><rect x="8" y="8" width="34" height="16" rx="8" fill="#8a5a28"/><text x="25" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">CPU</text></svg>
             <h2 class="pp-mode-title">vs Computer</h2>
             <p class="pp-mode-text">You are Red ★. Race one rival, or two rivals from their own corners.</p>
             <div class="pp-seg" role="group" aria-label="Computer rivals">
@@ -95,15 +105,15 @@
             <button id="btn-cpu" class="pp-btn primary" type="button">Play</button>
           </article>
           <article class="pp-mode">
-            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#2b2f42"/><polygon points="80,6 92,30 118,30 98,47 106,74 80,59 54,74 62,47 42,30 68,30" fill="#d4a56b" stroke="#8a5a28" stroke-width="2" stroke-linejoin="round"/><circle cx="80" cy="16" r="6" fill="#2f7fe0"/><circle cx="80" cy="72" r="6" fill="#e8463c"/><circle cx="24" cy="76" r="9" fill="#e8463c"/><text x="24" y="80" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#fff">1</text><rect x="127" y="67" width="18" height="18" rx="4" fill="#2f7fe0"/><text x="136" y="80" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#fff">2</text></svg>
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#f3e7d3"/><polygon points="80,6 92,30 118,30 98,47 106,74 80,59 54,74 62,47 42,30 68,30" fill="#e3b978" stroke="#8a5a28" stroke-width="2" stroke-linejoin="round"/><circle cx="80" cy="16" r="6" fill="#2f7fe0"/><circle cx="80" cy="72" r="6" fill="#e8463c"/><circle cx="24" cy="76" r="9" fill="#e8463c"/><text x="24" y="80" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#fff">1</text><rect x="127" y="67" width="18" height="18" rx="4" fill="#2f7fe0"/><text x="136" y="80" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#fff">2</text></svg>
             <h2 class="pp-mode-title">2 players</h2>
             <p class="pp-mode-text">Red ★ and Blue ◆ race to opposite corners on one device.</p>
             <button id="btn-duo" class="pp-btn primary" type="button">Play</button>
           </article>
           <article class="pp-mode">
-            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#2b2f42"/><polygon points="80,6 92,30 118,30 98,47 106,74 80,59 54,74 62,47 42,30 68,30" fill="#d4a56b" stroke="#8a5a28" stroke-width="2" stroke-linejoin="round"/><circle cx="80" cy="45" r="7" fill="#e8463c"/><circle cx="52" cy="30" r="5" fill="#2f7fe0"/><path d="M64 16a22 22 0 0 1 32 0M70 22a13 13 0 0 1 20 0" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/></svg>
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#f3e7d3"/><polygon points="80,6 92,30 118,30 98,47 106,74 80,59 54,74 62,47 42,30 68,30" fill="#e3b978" stroke="#8a5a28" stroke-width="2" stroke-linejoin="round"/><circle cx="80" cy="45" r="7" fill="#e8463c"/><circle cx="52" cy="30" r="5" fill="#2f7fe0"/><path d="M64 16a22 22 0 0 1 32 0M70 22a13 13 0 0 1 20 0" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/></svg>
             <h2 class="pp-mode-title">Online</h2>
-            <p class="pp-mode-text">Play a friend with a code, or a quick match. Corners swap in a rematch.</p>
+            <p class="pp-mode-text">Play a friend with a code, or a quick match. Corners swap in a rematch; the ping sits bottom-left.</p>
             <button id="btn-online" class="pp-btn primary" type="button">Play online</button>
           </article>
         </div>
@@ -131,6 +141,5 @@
   <script src="multiplayer/pewplay-mp.js"></script>
   <script src="multiplayer/pewplay-lobby.js"></script>
   <script src="game.js"></script>
-  <script src="ui/pewplay-estetica.js"></script>
 </body>
 </html>
